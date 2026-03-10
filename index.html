@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Base de Datos USL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Sistema de Base de Datos - USL</h1>
+    <p>Proyecto académico - Bases de Datos</p>
+</header>
+
+<nav>
+    <a href="#portada">Portada</a>
+    <a href="#empresa">Empresa</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#sql">SQL</a>
+    <a href="#mer">MER</a>
+    <a href="#analisis">Análisis</a>
+    <a href="#conclusiones">Conclusiones</a>
+</nav>
+
+<section id="portada">
+    <h2>Portada</h2>
+    <p><strong>Estudiante:</strong> Alejandro Mena</p>
+    <p><strong>Asignatura:</strong> Bases de Datos</p>
+    <p><strong>Universidad:</strong> Universidad Católica de Colombia</p>
+    <p><strong>Empresa Analizada:</strong> United Soccer League</p>
+    
+</section>
+
+<section id="empresa">
+    <h2>Contextualización de la Empresa</h2>
+    <p>
+        La United Soccer League (USL) es una organización que administra diferentes ligas
+        profesionales y de desarrollo en Estados Unidos. Su objetivo es desarrollar el fútbol
+        profesional y ofrecer oportunidades a jugadores, entrenadores y clubes.
+    </p>
+</section>
+
+<section id="servicios">
+    <h2>Servicios de la Empresa</h2>
+
+    <ul>
+        <li>Organización de competiciones profesionales.</li>
+        <li>Desarrollo de talento futbolístico.</li>
+        <li>Gestión administrativa de clubes.</li>
+        <li>Promoción y marketing del fútbol.</li>
+    </ul>
+
+</section>
+
+<section id="sql">
+    <h2>Sentencias SQL de la Base de Datos</h2>
+
+<h3>Tabla LIGAS</h3>
+
+<pre>
+CREATE TABLE LIGAS (
+ID_LIGA INT PRIMARY KEY AUTO_INCREMENT,
+NOMBRE VARCHAR(100),
+PAIS VARCHAR(50)
+);
+</pre>
+
+<h3>Tabla EQUIPOS</h3>
+
+<pre>
+CREATE TABLE EQUIPOS (
+ID_EQUIPO INT PRIMARY KEY,
+NOMBRE VARCHAR(100),
+HOMETOWN VARCHAR(100),
+ACTIVO ENUM('ACTIVO','INACTIVO'),
+FUNDACION YEAR,
+ID_LIGA INT,
+FOREIGN KEY (ID_LIGA) REFERENCES LIGAS(ID_LIGA)
+);
+</pre>
+
+<h3>Tabla JUGADORES</h3>
+
+<pre>
+CREATE TABLE JUGADORES (
+ID_JUGADOR INT PRIMARY KEY AUTO_INCREMENT,
+NOMBRE VARCHAR(100),
+NACIONALIDAD VARCHAR(50),
+POSICION VARCHAR(50),
+FECHA_NACIMIENTO DATE,
+ID_EQUIPO INT,
+FOREIGN KEY (ID_EQUIPO) REFERENCES EQUIPOS(ID_EQUIPO)
+);
+</pre>
+
+</section>
+
+<section id="mer">
+    <h2>Modelo Entidad Relación</h2>
+
+    <p>
+        El modelo entidad relación muestra las relaciones entre las tablas
+        Ligas, Equipos y Jugadores.
+    </p>
+
+    <img src="mer_diagrama.png" width="1000">
+
+</section>
+
+<section id="analisis">
+
+    <h2>Análisis para mejorar la productividad de la USL</h2>
+
+    <p>
+        La implementación de una base de datos centralizada de jugadores y equipos permite optimizar
+        la gestión administrativa, mejorar la toma de decisiones deportivas y generar reportes automáticos
+        que aumentan la productividad de la liga.
+    </p>
+
+    <h3>1️⃣ Optimización administrativa</h3>
+    <ul>
+        <li>Evita duplicación de información: cada jugador tiene un único perfil.</li>
+        <li>Se actualiza solo el equipo al que pertenece el jugador, reduciendo tiempos y errores.</li>
+        <li>La gestión de transferencias y registros se vuelve más eficiente y confiable.</li>
+    </ul>
+
+    <h3>2️⃣ Mejora en la toma de decisiones deportivas</h3>
+    <ul>
+        <li>Permite analizar el rendimiento de cada jugador a lo largo de su carrera.</li>
+        <li>Facilita la identificación de talento emergente.</li>
+        <li>Apoya decisiones estratégicas sobre fichajes y alineaciones basadas en datos reales.</li>
+    </ul>
+
+    <h3>3️⃣ Análisis de datos y reportes automáticos</h3>
+    <ul>
+        <li>Generación de reportes sobre número de jugadores por equipo y liga.</li>
+        <li>Visualización de edad promedio, posiciones cubiertas y faltantes.</li>
+        <li>Historial de transferencias y contratos de los jugadores.</li>
+    </ul>
+
+    <h3>4️⃣ Integración con futuras soluciones digitales</h3>
+    <ul>
+        <li>Aplicaciones móviles o web para consulta de jugadores y estadísticas.</li>
+        <li>Sistemas de scouting digital para encontrar talento.</li>
+        <li>Automatización de alertas sobre contratos, cumpleaños o cambios de estado.</li>
+    </ul>
+
+    <h3>5️⃣ Resumen de beneficios</h3>
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>Área</th>
+                <th>Beneficio clave</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Administración</td>
+                <td>Reducción de duplicidad, menos errores, rapidez</td>
+            </tr>
+            <tr>
+                <td>Decisión deportiva</td>
+                <td>Datos históricos para fichajes y alineaciones</td>
+            </tr>
+            <tr>
+                <td>Análisis y reportes</td>
+                <td>Reportes automáticos y visualización clara</td>
+            </tr>
+            <tr>
+                <td>Futuro digital</td>
+                <td>Integración con apps y sistemas de scouting</td>
+            </tr>
+            <tr>
+                <td>Escalabilidad</td>
+                <td>Gestión eficiente de más ligas y jugadores</td>
+            </tr>
+        </tbody>
+    </table>
+
+    
+
+</section>
+
+<section id="conclusiones">
+
+<h2>Conclusiones</h2>
+
+<p>
+La base de datos centralizada convierte la información en un activo estratégico, 
+reduce el trabajo manual, mejora la toma de decisiones y permite que la USL sea más eficiente y escalable.
+
+</p>
+
+<p>
+Las bases de datos permiten organizar grandes volúmenes de información de manera
+eficiente. En el caso de la USL, un sistema de base de datos permite gestionar
+equipos, jugadores y ligas de manera estructurada.
+</p>
+
+<p>
+El uso de bases de datos facilita la toma de decisiones y mejora la eficiencia
+administrativa dentro de una organización deportiva.
+</p>
+
+</section>
+
+<footer>
+
+<p>Base de datos - 2026</p>
+<img src="usl_logo.png" width="100">
+</footer>
+
+</body>
+</html>
